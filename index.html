@@ -724,10 +724,10 @@ h1{
 <div class="particles"></div>
 
 <audio id="bgMusic" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=beautiful-piano-ambient-110624.mp3" type="audio/mp3">
+  <source src="https://cdnjs.cloudflare.com/ajax/libs/ion-sound/3.0.7/sounds/snap.mp3" type="audio/mp3">
+  <source src="https://assets.mixkit.co/active_storage/sfx/123/123-200.wav" type="audio/wav">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
 </audio>
-
-<!-- PAGE 1 -->
 
 <section class="page active" id="page1">
 
@@ -742,7 +742,7 @@ h1{
       but you know they’re always there.”
     </p>
 
-    <button class="btn" onclick="nextPage(2)">
+    <button class="btn" onclick="startSurpriseWithMusic()">
       Start Surprise 💖
     </button>
 
@@ -756,8 +756,6 @@ h1{
   </div>
 
 </section>
-
-<!-- PAGE 2 -->
 
 <section class="page" id="page2">
 
@@ -795,8 +793,6 @@ h1{
 
 </section>
 
-<!-- POPUP -->
-
 <div class="popup" id="popup">
 
   <div class="popup-content glass">
@@ -821,8 +817,6 @@ h1{
 
 </div>
 
-<!-- PAGE 3 -->
-
 <section class="page" id="page3">
 
   <h1>Cute Fun Page 🎁</h1>
@@ -846,8 +840,6 @@ h1{
   </button>
 
 </section>
-
-<!-- PAGE 4 -->
 
 <section class="page" id="page4">
 
@@ -887,8 +879,6 @@ h1{
 
 </section>
 
-<!-- PAGE 5 -->
-
 <section class="page final-page" id="page5">
 
   <div class="cake">
@@ -927,6 +917,12 @@ h1{
 const pages = document.querySelectorAll('.page');
 
 const music = document.getElementById('bgMusic');
+
+function startSurpriseWithMusic() {
+  // Play music smoothly right as they begin
+  music.play().catch(error => console.log("Playback interaction handler executed safely"));
+  nextPage(2);
+}
 
 function nextPage(pageNumber){
 
